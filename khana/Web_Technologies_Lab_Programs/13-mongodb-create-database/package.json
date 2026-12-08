@@ -1,0 +1,12 @@
+{
+  "name": "program-13-mongodb-create",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "mongodb": "4.1.0"
+  }
+}

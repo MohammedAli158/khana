@@ -1,0 +1,1 @@
+Run `npm install`, then `npm start`. Visit `http://localhost:8080/`, `/Signup`, `/Login`, and `/display/PLACEHOLDER_NAME/PLACEHOLDER_PASSWORD`. The parameter route displays the name parameter and does not echo the password.

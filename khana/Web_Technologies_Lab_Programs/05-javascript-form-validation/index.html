@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Registration Validation</title>
+<style>.field{margin:10px 0}label{display:inline-block;width:150px}#message{font-weight:bold}</style></head>
+<body>
+<h1>Registration Form Validation</h1>
+<form id="registrationForm" novalidate>
+  <div class="field"><label for="roll">Roll number:</label><input id="roll" type="text" placeholder="PLACEHOLDER_ROLL_NUMBER"></div>
+  <div class="field"><label for="name">Name:</label><input id="name" type="text" placeholder="PLACEHOLDER_NAME"></div>
+  <div class="field"><label for="phone">Phone:</label><input id="phone" type="text" placeholder="PLACEHOLDER_PHONE"></div>
+  <div class="field"><label for="email">Email:</label><input id="email" type="text" placeholder="PLACEHOLDER_EMAIL"></div>
+  <div class="field"><label for="password">Password:</label><input id="password" type="password" placeholder="PLACEHOLDER_PASSWORD"></div>
+  <div class="field"><label for="confirmPassword">Confirm password:</label><input id="confirmPassword" type="password" placeholder="PLACEHOLDER_PASSWORD"></div>
+  <button type="submit">Validate</button><button type="reset">Reset</button>
+</form>
+<p id="message" role="status"></p>
+<script>
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const roll = document.getElementById("roll").value.trim();
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("message");
+
+  if (![roll, name, phone, email, password, confirmPassword].every(Boolean)) {
+    message.textContent = "All fields are required."; return;
+  }
+  if (!/[0-9]{4}-[0-9]{2}-[0-9]{3}-[0-9]{3}$/.test(roll)) {
+    message.textContent = "Enter a roll number in the required format."; return;
+  }
+  if (!/^[A-Za-z ]+$/.test(name)) {
+    message.textContent = "Name must contain alphabetic characters and spaces only."; return;
+  }
+  if (!/^[0-9]{10}$/.test(phone)) {
+    message.textContent = "Phone number must contain exactly 10 digits."; return;
+  }
+  if (!/^[A-Za-z0-9._]+@[A-Za-z]+\.[A-Za-z]+$/.test(email)) {
+    message.textContent = "Enter a valid email address."; return;
+  }
+  if (password !== confirmPassword) {
+    message.textContent = "Password and confirm password do not match."; return;
+  }
+  message.textContent = "Validation successful.";
+});
+</script>
+</body></html>

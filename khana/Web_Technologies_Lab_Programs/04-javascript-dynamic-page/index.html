@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>JavaScript Dynamic Page</title></head>
+<body>
+<h1>Dynamic Web Page</h1>
+<p id="today"></p><p id="greeting"></p><p id="lucky"></p><p id="modified"></p>
+<script>
+  const currentDate = new Date();
+  document.getElementById("today").innerHTML = "Current date and time: " + currentDate.toLocaleString();
+
+  const hour = currentDate.getHours();
+  let greeting;
+  if (hour < 12) greeting = "Good morning";
+  else if (hour < 17) greeting = "Good afternoon";
+  else greeting = "Good evening";
+  document.getElementById("greeting").innerHTML = greeting + "!";
+
+  const luckyNumber = Math.floor(Math.random() * 100) + 1;
+  document.getElementById("lucky").innerHTML = "Lucky random number: " + luckyNumber;
+
+  document.getElementById("modified").innerHTML = "Last modified: " + document.lastModified;
+</script>
+</body></html>

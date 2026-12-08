@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Events and DOM Manipulation</title>
+<style>.interactive{padding:18px;background:#e7eef8;display:inline-block;cursor:pointer}input{margin:8px}</style></head>
+<body onload="pageLoaded()">
+<h1>JavaScript Event Handling and DOM</h1>
+<p id="loadMessage"></p>
+<form id="sampleForm">
+  <label for="entry">Enter text:</label><input id="entry" type="text" placeholder="PLACEHOLDER_TEXT">
+  <button type="submit">Submit</button>
+</form>
+<p id="formMessage"></p>
+<div id="hoverBox" class="interactive">Move pointer here</div>
+<p id="clickMessage">Click the box to change this message.</p>
+<script>
+function pageLoaded() { document.getElementById("loadMessage").textContent = "Page loaded successfully."; }
+const entry = document.getElementById("entry");
+entry.addEventListener("focus", () => entry.style.backgroundColor = "#fff4cc");
+entry.addEventListener("blur", () => entry.style.backgroundColor = "white");
+document.getElementById("sampleForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  alert("Form submit event handled.");
+  document.getElementById("formMessage").textContent = "Submitted value: " + entry.value;
+});
+const box = document.getElementById("hoverBox");
+box.addEventListener("mouseover", () => box.style.backgroundColor = "#b8e0d2");
+box.addEventListener("mouseout", () => box.style.backgroundColor = "#e7eef8");
+box.addEventListener("click", () => document.getElementById("clickMessage").textContent = "The click event was handled.");
+</script>
+</body></html>

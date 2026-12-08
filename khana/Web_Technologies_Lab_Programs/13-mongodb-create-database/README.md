@@ -1,0 +1,1 @@
+Run `npm install`. Replace `PLACEHOLDER_MONGODB_URI`, `PLACEHOLDER_DATABASE_NAME` and collection placeholders in `index.js`, then run `npm start`. MongoDB creates the database when data/collections are created.

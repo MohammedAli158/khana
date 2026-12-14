@@ -1,0 +1,3 @@
+Hadoop is an open source framework for distributed storage and processing.
+MapReduce is a programming model for processing large data sets in parallel.
+Hadoop uses HDFS for storage and MapReduce for processing.

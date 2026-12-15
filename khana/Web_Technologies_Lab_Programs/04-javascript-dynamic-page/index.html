@@ -1,22 +1,43 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>JavaScript Dynamic Page</title></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Dynamic Page</title>
+</head>
 <body>
-<h1>Dynamic Web Page</h1>
-<p id="today"></p><p id="greeting"></p><p id="lucky"></p><p id="modified"></p>
-<script>
-  const currentDate = new Date();
-  document.getElementById("today").innerHTML = "Current date and time: " + currentDate.toLocaleString();
 
-  const hour = currentDate.getHours();
-  let greeting;
-  if (hour < 12) greeting = "Good morning";
-  else if (hour < 17) greeting = "Good afternoon";
-  else greeting = "Good evening";
-  document.getElementById("greeting").innerHTML = greeting + "!";
+  <h1>Dynamic Web Page</h1>
 
-  const luckyNumber = Math.floor(Math.random() * 100) + 1;
-  document.getElementById("lucky").innerHTML = "Lucky random number: " + luckyNumber;
+  <!-- Empty paragraphs. JavaScript fills them with text. -->
+  <p id="today"></p>
+  <p id="greeting"></p>
+  <p id="lucky"></p>
+  <p id="modified"></p>
 
-  document.getElementById("modified").innerHTML = "Last modified: " + document.lastModified;
-</script>
-</body></html>
+  <script>
+    // 1. Show the current date and time.
+    const now = new Date();
+    document.getElementById("today").innerHTML =
+      "Current date and time: " + now.toLocaleString();
+
+    // 2. Pick a greeting based on the current hour.
+    const hour = now.getHours();
+    let greeting;
+    if (hour < 12) greeting = "Good morning";
+    else if (hour < 17) greeting = "Good afternoon";
+    else greeting = "Good evening";
+    document.getElementById("greeting").innerHTML = greeting + "!";
+
+    // 3. Show a random number between 1 and 100.
+    const luckyNumber = Math.floor(Math.random() * 100) + 1;
+    document.getElementById("lucky").innerHTML =
+      "Lucky random number: " + luckyNumber;
+
+    // 4. Show when the page was last modified (built-in browser value).
+    document.getElementById("modified").innerHTML =
+      "Last modified: " + document.lastModified;
+  </script>
+
+</body>
+</html>

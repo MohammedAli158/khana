@@ -1,25 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLACEHOLDER_TITLE - DIV and CSS</title>
-<link rel="stylesheet" href="styles.css">
-<style>
-  .internal-note { color: #176b87; border-left: 4px solid #176b87; padding: 10px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLACEHOLDER_TITLE - DIV and CSS</title>
+
+  <!-- External CSS: all the main styles live in styles.css. -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Internal CSS: styles written right inside this page. -->
+  <style>
+    .internal-note { color: #176b87; border-left: 4px solid #176b87; padding: 10px; }
+  </style>
 </head>
 <body>
-<div class="site">
-  <div class="header"><h1>PLACEHOLDER_TITLE</h1><p>Static website using DIV and CSS</p></div>
-  <div class="navigation"><a href="#home">Home</a><a href="#features">Features</a><a href="#contact">Contact</a></div>
-  <div class="content" id="home">
-    <img src="assets/visual.svg" alt="Abstract technology illustration">
-    <h2>Welcome</h2>
-    <p>This layout uses DIV elements instead of HTML tables.</p>
-    <p class="internal-note">This paragraph is styled using internal CSS.</p>
-    <p style="background:#fff2cc;padding:12px;">This paragraph demonstrates inline CSS.</p>
+
+  <!-- <div> groups content into boxes. Classes (.site, .header ...) are styled in CSS. -->
+  <div class="site">
+
+    <!-- Header box. -->
+    <div class="header">
+      <h1>PLACEHOLDER_TITLE</h1>
+      <p>Static website using DIV and CSS</p>
+    </div>
+
+    <!-- Navigation box with anchor links to sections (id targets). -->
+    <div class="navigation">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Section 1: uses external CSS, internal CSS and inline CSS together. -->
+    <div class="content" id="home">
+      <img src="assets/visual.svg" alt="Abstract technology illustration">
+      <h2>Welcome</h2>
+      <p>This layout uses DIV elements instead of HTML tables.</p>
+      <!-- Internal style (class defined in <style> above). -->
+      <p class="internal-note">This paragraph is styled using internal CSS.</p>
+      <!-- Inline style (style="..." written directly on the tag). -->
+      <p style="background:#fff2cc;padding:12px;">This paragraph demonstrates inline CSS.</p>
+    </div>
+
+    <!-- Section 2: feature boxes. -->
+    <div class="content" id="features">
+      <h2>Features</h2>
+      <div class="feature">Structured layout</div>
+      <div class="feature">External stylesheet</div>
+      <div class="feature">Responsive design</div>
+    </div>
+
+    <!-- Section 3: footer. -->
+    <div class="footer" id="contact">PLACEHOLDER_FOOTER_TEXT</div>
+
   </div>
-  <div class="content" id="features"><h2>Features</h2><div class="feature">Structured layout</div><div class="feature">External stylesheet</div><div class="feature">Responsive design</div></div>
-  <div class="footer" id="contact">PLACEHOLDER_FOOTER_TEXT</div>
-</div>
-</body></html>
+
+</body>
+</html>

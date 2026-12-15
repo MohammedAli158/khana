@@ -1,45 +1,61 @@
+// Program 7: use Node.js built-in modules: http, os, fs, path.
+
+// Load the built-in modules (no npm install needed).
 const http = require("http");
 const os = require("os");
 const fs = require("fs");
 const path = require("path");
 
-const dataDirectory = path.join(__dirname, "data");
-const filePath = path.join(dataDirectory, "sample.txt");
-fs.mkdirSync(dataDirectory, { recursive: true });
+// path.join builds a safe file path for the "data" folder.
+const dataFolder = path.join(__dirname, "data");
+const sampleFile = path.join(dataFolder, "sample.txt");
 
-const initialContent = "PLACEHOLDER_INITIAL_CONTENT";
-fs.writeFileSync(filePath, initialContent, "utf8");
-const syncContent = fs.readFileSync(filePath, "utf8");
+// fs.mkdirSync creates the folder if it does not exist yet.
+fs.mkdirSync(dataFolder, { recursive: true });
 
-const createdFile = path.join(dataDirectory, "created.txt");
-fs.open(createdFile, "w", (openError, fd) => {
-  if (openError) return console.error(openError);
-  fs.write(fd, "PLACEHOLDER_WRITTEN_CONTENT", (writeError) => {
-    if (writeError) console.error(writeError);
+// fs.writeFileSync writes a string to a file (sync = waits until done).
+fs.writeFileSync(sampleFile, "PLACEHOLDER_INITIAL_CONTENT", "utf8");
+
+// fs.readFileSync reads the file back.
+const fileContent = fs.readFileSync(sampleFile, "utf8");
+
+// fs.open -> fs.write -> fs.close: create a new file the async way.
+const newFile = path.join(dataFolder, "created.txt");
+fs.open(newFile, "w", (err, fd) => {
+  if (err) return console.error(err);
+  fs.write(fd, "PLACEHOLDER_WRITTEN_CONTENT", (err) => {
+    if (err) console.error(err);
     fs.close(fd, () => {});
   });
 });
 
-fs.appendFile(filePath, "\nPLACEHOLDER_APPENDED_CONTENT", (appendError) => {
-  if (appendError) console.error(appendError);
+// fs.appendFile adds text to the end of a file.
+fs.appendFile(sampleFile, "\nPLACEHOLDER_APPENDED_CONTENT", (err) => {
+  if (err) console.error(err);
 });
 
-const renamedFile = path.join(dataDirectory, "renamed.txt");
+// fs.rename renames a file (run after 100 ms so the file exists by then).
 setTimeout(() => {
-  fs.rename(createdFile, renamedFile, (renameError) => {
-    if (renameError && renameError.code !== "ENOENT") console.error(renameError);
+  fs.rename(newFile, path.join(dataFolder, "renamed.txt"), (err) => {
+    if (err && err.code !== "ENOENT") console.error(err);
   });
 }, 100);
 
+// http.createServer makes a small web server.
 const server = http.createServer((request, response) => {
   response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
   response.write("<h1>Node.js Built-in Modules</h1>");
+
+  // os module gives information about the machine.
   response.write("<p>Platform: " + os.platform() + "</p>");
   response.write("<p>Architecture: " + os.arch() + "</p>");
   response.write("<p>Hostname: " + os.hostname() + "</p>");
   response.write("<p>Operating system: " + os.type() + "</p>");
-  response.write("<p>File content read synchronously: " + syncContent + "</p>");
+
+  // Show the file content we read earlier.
+  response.write("<p>File content read synchronously: " + fileContent + "</p>");
   response.end("<p>File operations: open, write, append and rename are demonstrated.</p>");
 });
 
+// Listen on port 8080.
 server.listen(8080, () => console.log("Server running at http://localhost:8080"));

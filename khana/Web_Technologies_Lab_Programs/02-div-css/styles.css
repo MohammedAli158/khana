@@ -1,10 +1,27 @@
+/* This file styles the page in 02-div-css/index.html. */
+
+/* * = every element. box-sizing keeps padding inside the width. */
 * { box-sizing: border-box; }
+
+/* Whole page background, font and text colour. */
 body { margin: 0; font-family: Arial, sans-serif; background: #eef2f7; color: #182333; }
+
+/* Main wrapper: centred card with a shadow. */
 .site { max-width: 1000px; margin: 24px auto; background: white; box-shadow: 0 4px 18px #0002; }
+
+/* Header banner: dark blue with white text. */
 .header { padding: 28px; text-align: center; color: white; background: #1d3557; }
+
+/* Navigation bar: links laid out in a row. */
 .navigation { display: flex; gap: 22px; padding: 14px 24px; background: #457b9d; }
 .navigation a { color: white; text-decoration: none; }
+
+/* Content sections: padding around text and images. */
 .content { padding: 24px; }
 .content img { display: block; width: 100%; max-height: 240px; object-fit: cover; }
+
+/* Small feature boxes shown side by side. */
 .feature { display: inline-block; margin: 6px; padding: 16px; background: #e8f1f8; border-radius: 6px; }
+
+/* Footer bar: same dark blue as the header. */
 .footer { padding: 18px; text-align: center; background: #1d3557; color: white; }
